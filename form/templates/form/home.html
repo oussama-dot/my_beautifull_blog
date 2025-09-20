@@ -1,0 +1,27 @@
+{% extends "form/_base.html" %} {% load custom_filters %} {% block content %}
+
+<div class="grid grid-cols-4 gap-4 px-[40px] py-[70px]">
+  {% for post in blog_posts %}
+
+  <div class="bg-blue-300 text-center rounded cursor-pointer">
+    <form method="post" action="{% url 'delete_post' post.id %}">
+      {% csrf_token %}
+      <button type="submit">Delete</button>
+    </form>
+    <h1 class="bg-zinc-300 white py-2 px-2 text-2xl">{{post.title}}</h1>
+    <div class="py-2 flex flex-col justify-between h-fit">
+      <p class="my-4 text-lg">{{post.content|get_sub_content}}</p>
+      <br />
+      <p>{{post.created_at}}</p>
+      <a
+        class="text-lg bg-green-500 border-2 px-2 py-1 rounded-md border-green-500 hover:bg-transparent"
+        href="{% url 'details' post.id  %}"
+      >
+        Read more
+      </a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock content %}
